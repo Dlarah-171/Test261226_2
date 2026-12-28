@@ -1,7 +1,14 @@
+using Microsoft.EntityFrameworkCore;
+using Test261226_2.Data;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+var connectionString = builder.Configuration.GetConnectionString("HaraldDb")
+    ?? throw new InvalidOperationException("Connection string 'HaraldDb' fehlt.");
+builder.Services.AddDbContext<HaraldDbContext>(options =>
+    options.UseNpgsql(connectionString));
 
 var app = builder.Build();
 

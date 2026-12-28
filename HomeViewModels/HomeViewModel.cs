@@ -9,6 +9,6 @@ namespace Test261226_2.HomeViewModels
 
         public Person Opa { get; set; }
 
-        public List<Person> Personen = new List<Person>();
+        public List<Person> Personen;
     }
 }

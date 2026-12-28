@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
-using Test261226.Model;
+using Test261226_2.Data;
 using Test261226_2.Models;
 using Test261226_2.HomeViewModels;
 
@@ -8,35 +9,20 @@ namespace Test261226_2.Controllers
 {
     public class HomeController : Controller
     {
-        public IActionResult Index()
+        private readonly HaraldDbContext _dbContext;
+
+        public HomeController(HaraldDbContext dbContext)
         {
+            _dbContext = dbContext;
+        }
 
-            var OpaHarald = new Person();
-            OpaHarald.Vorname = "Harald";
-            OpaHarald.Nachname = "Lehmann";
-            OpaHarald.Geburtstdatum = new DateTime(1955, 5, 2);
-            var model = new HomeViewModel();
-            model.Personen.Add(OpaHarald);
-            model.Titel = "Ein Titel";
-
-            var OmaConny = new Person();
-            OmaConny.Vorname = "Cornelia";
-            OmaConny.Nachname = OpaHarald.Nachname;
-            OmaConny.Geburtstdatum = new DateTime(1956, 6, 27);
-            model.Personen.Add(OmaConny);
-
-            var Milan = new Person();
-            Milan.Vorname = "Milan";
-            Milan.Nachname = "Ahmed - " + OpaHarald.Nachname;
-            Milan.Geburtstdatum = new DateTime(2017, 5, 15);
-            model.Personen.Add(Milan);
-
-            var Franziska = new Person();
-            Franziska.Vorname = "Franziska";
-            Franziska.Nachname = OpaHarald.Nachname;
-            Franziska.Geburtstdatum = new DateTime(1980, 11, 13);
-            model.Personen.Add(Franziska);
-
+        public async Task<IActionResult> Index()
+        {
+            var model = new HomeViewModel
+            {
+                Titel = "Personen aus der Datenbank",
+                Personen = await _dbContext.Personen.AsNoTracking().ToListAsync()
+            };
 
             return View(model);
         }

@@ -2,6 +2,8 @@
 {
     public class Person
     {
+        public Guid Id { get; set; }
+
         public String Vorname { get; set; }
 
         public String Nachname { get; set; }
