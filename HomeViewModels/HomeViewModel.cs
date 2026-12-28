@@ -1,0 +1,12 @@
+﻿using Test261226.Model;
+
+namespace Test261226_2.HomeViewModels
+{
+    public class HomeViewModel
+    {
+
+        public string Titel { get; set; } = String.Empty;
+
+        public Opa Opa { get; set; }
+    }
+}
