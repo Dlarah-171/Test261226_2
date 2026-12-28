@@ -1,6 +1,6 @@
 ﻿namespace Test261226.Model
 {
-    public class Opa
+    public class Person
     {
         public String Vorname { get; set; }
 

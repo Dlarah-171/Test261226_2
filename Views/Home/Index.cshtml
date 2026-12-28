@@ -5,6 +5,10 @@
     <h1 class="display-4">Welcome auf der Seite von OPA</h1>
     <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
     <p>Titel: @Model.Titel </p>
-    <p>@Model.Opa.Vorname @Model.Opa.Nachname ist @Model.Opa.getAlter() Jahre alt.</p>
+    @foreach(var p in Model.Personen)
+    {
+        <p>@p.Vorname @p.Nachname ist @p.getAlter() Jahre alt.</p>
+
+    }
    
 </div>
